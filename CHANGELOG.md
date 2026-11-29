@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `workflow-speed`: `trigger_check.py` predicts which workflows run for a push, tag or pull
+  request diff by evaluating `branches`/`tags`/`paths` filters with GitHub's pattern rules
+  (`*`, `**`, `?`, `+`, classes, `!` negation, last match wins). Flags filter mistakes and
+  warns when a path-filtered pull request workflow is skipped and could block a required check.
+  Filter cheat sheet added to `references/speed-patterns.md`.
 - `workflow-security-audit`: `checkout.persist_creds` check for `actions/checkout` steps that
   keep the default `persist-credentials: true`, which leaves the job token in `.git/config`
   for every later step. Low by default, medium under `pull_request_target` or
