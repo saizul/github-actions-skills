@@ -20,6 +20,29 @@ on:
   pull_request:
 ```
 
+## Filter pattern cheat sheet
+
+GitHub's filter syntax for `branches`, `tags` and `paths` (checked by
+`scripts/trigger_check.py`):
+
+| Pattern | Matches | Does not match |
+| --- | --- | --- |
+| `feature/*` | `feature/login` | `feature/a/b` (`*` stops at `/`) |
+| `releases/**` | `releases/1.0/hotfix` | `release/1.0` |
+| `**/docs/**` | `docs/a.md`, `pkg/docs/a.md` | `docs.md` |
+| `**.md` | `README.md`, `a/b/c.md` | `a.mdx` |
+| `v[12].[0-9]+.[0-9]+` | `v1.10.3` | `v3.0.0` |
+| `*.jsx?` | `app.js`, `app.jsx` | `app.jsxx` |
+
+- In `branches`, `tags` and `paths`, a leading `!` excludes, and the **last** matching
+  pattern wins: `['src/**', '!src/**/*.md']`. `*-ignore` lists do not support `!`.
+- `branches` and `branches-ignore` (likewise `tags`, `paths`) cannot be combined for one event.
+- Use short names: `main`, not `refs/heads/main`.
+- A `push` with only `tags` filters never runs for branch pushes, and only `branches`
+  filters never run for tag pushes. Path filters are ignored for tag pushes.
+- `pull_request` branch filters match the **base** branch, not the PR's head branch.
+- Path filters are evaluated against at most 300 changed files.
+
 ## Path filters and required checks
 
 `paths` / `paths-ignore` skip the whole workflow. A required status check that never

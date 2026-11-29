@@ -28,7 +28,7 @@ updated. Every skill ships at least one deterministic Python script.
 | Skill | What it does | Try asking |
 | --- | --- | --- |
 | [workflow-security-audit](skills/workflow-security-audit/SKILL.md) | Lints workflows for tag/branch-pinned actions, missing or write-all `permissions`, `pull_request_target` checking out PR code, `${{ github.event.* }}` script injection, secrets in workflow env, `actions/checkout` without `persist-credentials: false`, self-hosted runners on public repos; gives safe rewrites | "Audit our .github/workflows before we open-source the repo" |
-| [workflow-speed](skills/workflow-speed/SKILL.md) | Caching, concurrency cancel, path filters, duplicate push/PR runs, matrix trimming, timeouts; estimates wasted minutes from `gh run list --json` history | "Our CI burns 4,000 minutes a month - where does it go?" |
+| [workflow-speed](skills/workflow-speed/SKILL.md) | Caching, concurrency cancel, path filters, duplicate push/PR runs, matrix trimming, timeouts; estimates wasted minutes from `gh run list --json` history; predicts which workflows a diff triggers | "Our CI burns 4,000 minutes a month - where does it go?" |
 | [reusable-workflows-composite-actions](skills/reusable-workflows-composite-actions/SKILL.md) | When to use `workflow_call` vs composite actions, templates, and a checker for unknown/missing inputs, secrets, types, `shell`, outputs | "Turn the setup steps copied in 6 workflows into one action" |
 | [release-automation](skills/release-automation/SKILL.md) | Tag-driven releases, changelog from Conventional Commits, `gh release create`, release-please, `actions/attest` provenance and `gh attestation verify` | "Automate releases and tell me the next version" |
 | [matrix-and-services](skills/matrix-and-services/SKILL.md) | Exact matrix include/exclude expansion and job counts; Postgres/MySQL/Redis/MongoDB service containers with health checks and correct hosts | "Why does my matrix create 9 jobs? Add Postgres to the tests" |
@@ -123,6 +123,7 @@ Run the scripts directly too:
 ```bash
 python3 skills/workflow-security-audit/scripts/audit_workflows.py . --fail-on high
 python3 skills/workflow-speed/scripts/estimate_waste.py --workflow .github/workflows/ci.yml --runs runs.json
+git diff --name-only origin/main...HEAD | python3 skills/workflow-speed/scripts/trigger_check.py --base main
 python3 skills/reusable-workflows-composite-actions/scripts/check_reusable.py .
 git log --format='%h%x1f%s%x1f%b%x1e' v1.4.2..HEAD | \
   python3 skills/release-automation/scripts/next_version.py --current v1.4.2 --repo OWNER/REPO
